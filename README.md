@@ -1,4 +1,4 @@
-# Embeddings from Scratch
+# How Words Become Vectors
 
 Text embeddings built step by step in Python, from word counts to a sentence encoder used for semantic search.
 
