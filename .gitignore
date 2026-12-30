@@ -1,9 +1,8 @@
 __pycache__/
 *.py[cod]
 .venv/
+.pytest_cache/
 .ipynb_checkpoints/
 *.egg-info/
 .env
-data/
-outputs/
-checkpoints/
+artifacts/

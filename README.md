@@ -1,36 +1,82 @@
 # How Words Become Vectors
 
-Text embeddings built step by step in Python, from word counts to a sentence encoder used for semantic search.
+Computers work with numbers, so text has to become numbers first. This project builds that step from scratch in NumPy, from simple counting to vectors trained for search, and measures each method on the same tests.
 
-> **Status: planned.** This repo holds the design and roadmap. No code or results yet.
+No deep learning library is used. Every gradient is written out by hand and checked numerically.
 
-## Goal
+![Skip-gram vectors on a 2-D map](results/word_map.png)
 
-Show how text becomes vectors, how each method improves on the last, and where embeddings fail. All methods are trained on the same corpus so the comparison is fair.
+*Words the model learned to place together, without being told any groups. The colours were added afterwards.*
 
-## Roadmap
+## The methods
 
-- [ ] Count-based: co-occurrence matrix, PPMI, truncated SVD
-- [ ] Word2Vec: skip-gram with negative sampling, NumPy with manual gradients
-- [ ] GloVe: weighted least-squares objective
-- [ ] FastText-style subword vectors for unseen words
-- [ ] Sentence embeddings: mean pooling, then a small encoder with a contrastive (InfoNCE) loss
-- [ ] Brute-force cosine search, then a simple approximate index
-- [ ] 2-D visualisation of the learned space
+| Method | Idea | Code |
+|---|---|---|
+| PPMI + SVD | Count which words appear together more than chance, then compress | [counts.py](src/wordvectors/counts.py) |
+| GloVe | Fit vectors so their dot product predicts the count | [neural.py](src/wordvectors/neural.py) |
+| Skip-gram (Word2Vec) | Learn to predict a word's neighbours | [neural.py](src/wordvectors/neural.py) |
+| Subword (FastText) | Build words from character pieces, so new words get a vector too | [neural.py](src/wordvectors/neural.py) |
+| Trained for search | Start from skip-gram, then learn to match summaries to documents | [sentence.py](src/wordvectors/sentence.py) |
 
-## How it will be checked
+## Results
 
-| Question | Measure |
-|---|---|
-| Do similar words sit together? | Spearman correlation on WordSim-353 and SimLex-999 |
-| Are the gradients right? | Numerical gradient check |
-| Is it useful for search? | Recall@k and nDCG@10 on a small retrieval set, against BM25 |
-| What bias is learned? | Word-association tests (WEAT), reported with limitations |
+Trained on 6,413 docstrings (1.18 million words) from NumPy, SciPy, scikit-learn, pandas and Matplotlib. Tested on 1,704 docstrings from source files that were held out.
 
-## Planned layout
+### Does it know which words are related?
 
+Pick the partner of a word out of 10 options, for 60 pairs such as *row / column*. Guessing scores 10%.
+
+| PPMI + SVD | Skip-gram | Subword | GloVe |
+|---|---|---|---|
+| **93.7%** | 92.7% | 90.3% | 89.4% |
+
+I wrote the pairs by hand to suit technical text, before scoring anything. This is not a standard benchmark, so the numbers cannot be compared with published ones.
+
+### Can it find the right document?
+
+Given the one-line summary of a function, find its full description among 1,704.
+
+![Search results](results/search.png)
+
+| Method | First result right | In top 10 | nDCG@10 |
+|---|---|---|---|
+| **BM25 (keywords)** | **38.8%** | 73.7% | **0.56** |
+| BM25 + trained, combined | 37.6% | **76.6%** | 0.55 |
+| Trained for search | 29.1% | 68.4% | 0.48 |
+| Subword, averaged | 21.0% | 55.0% | 0.37 |
+| Skip-gram, averaged | 19.8% | 54.6% | 0.36 |
+| PPMI, averaged | 18.1% | 53.3% | 0.34 |
+| GloVe, averaged | 13.3% | 38.4% | 0.25 |
+
+What I take from this:
+
+- **Counting is hard to beat on small data.** The oldest method won the related-words test.
+- **Training for the task matters more than the choice of word vectors.** Ten seconds of training for search raised nDCG from 0.36 to 0.48.
+- **Keyword search still won.** Summaries and descriptions of code share exact words, which suits BM25. Combining the two found slightly more in the top 10 but did not improve the ranking overall.
+
+### Smaller tests
+
+- **Misspelled words.** With two letters swapped (`histogram` → `hsitogram`), the subword method still finds the original as its nearest word 25% of the time, and in the top five 51% of the time. The other methods cannot handle unknown words at all.
+- **Faster search.** Grouping vectors into 32 clusters and searching the nearest 4 finds 91% of the true top 10 while looking at 14% of the documents.
+
+### Where it goes wrong
+
+The nearest neighbours of *classifier* are sensible (*regressor*, *calibrated*, *bagging*). For *nan* they are *aapl*, *konqueror*, *goog* and *bee*, which are values from example tables in the pandas documentation. The vectors learn whatever is in the text, including its accidents.
+
+## Run it
+
+```bash
+pip install -e .[corpus,dev]
+python -m pytest                   # 13 tests, a few seconds
+python -m wordvectors.experiment   # about 12 minutes on a laptop CPU
+python -m wordvectors.plots
 ```
-src/embeddings/    counts, word2vec, glove, subword, sentence, index
-tests/             gradient and behaviour tests
-notebooks/         one notebook per method, plus the comparison
-```
+
+Nothing is downloaded: the text comes from the packages themselves, so results change a little with their versions. All results use one random seed. Words seen fewer than five times in training are ignored by every method, including BM25.
+
+## References
+
+- Mikolov et al., *Distributed Representations of Words and Phrases and their Compositionality* (2013)
+- Levy and Goldberg, *Neural Word Embedding as Implicit Matrix Factorization* (2014)
+- Pennington et al., *GloVe: Global Vectors for Word Representation* (2014)
+- Bojanowski et al., *Enriching Word Vectors with Subword Information* (2017)

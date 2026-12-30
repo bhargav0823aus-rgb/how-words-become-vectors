@@ -1,0 +1,153 @@
+{
+  "corpus": {
+    "train_docstrings": 6413,
+    "test_docstrings": 1704,
+    "train_words": 1176818,
+    "vocabulary": 7565
+  },
+  "related_words": {
+    "pairs": 60,
+    "chance": 0.1,
+    "accuracy": {
+      "ppmi": 0.937,
+      "glove": 0.894,
+      "skipgram": 0.927,
+      "subword": 0.903
+    }
+  },
+  "search": {
+    "ppmi, averaged": {
+      "recall@1": 0.181,
+      "recall@10": 0.533,
+      "ndcg@10": 0.34,
+      "ndcg@10_95ci": [
+        0.322,
+        0.358
+      ]
+    },
+    "glove, averaged": {
+      "recall@1": 0.133,
+      "recall@10": 0.384,
+      "ndcg@10": 0.248,
+      "ndcg@10_95ci": [
+        0.231,
+        0.265
+      ]
+    },
+    "skipgram, averaged": {
+      "recall@1": 0.198,
+      "recall@10": 0.546,
+      "ndcg@10": 0.357,
+      "ndcg@10_95ci": [
+        0.339,
+        0.375
+      ]
+    },
+    "subword, averaged": {
+      "recall@1": 0.21,
+      "recall@10": 0.55,
+      "ndcg@10": 0.367,
+      "ndcg@10_95ci": [
+        0.349,
+        0.385
+      ]
+    },
+    "trained for search": {
+      "recall@1": 0.291,
+      "recall@10": 0.684,
+      "ndcg@10": 0.477,
+      "ndcg@10_95ci": [
+        0.458,
+        0.495
+      ]
+    },
+    "BM25 (keywords)": {
+      "recall@1": 0.388,
+      "recall@10": 0.737,
+      "ndcg@10": 0.56,
+      "ndcg@10_95ci": [
+        0.541,
+        0.579
+      ]
+    },
+    "BM25 + trained, combined": {
+      "recall@1": 0.376,
+      "recall@10": 0.766,
+      "ndcg@10": 0.554,
+      "ndcg@10_95ci": [
+        0.537,
+        0.572
+      ]
+    }
+  },
+  "typos_subword": {
+    "top1": 0.25,
+    "top5": 0.506,
+    "typos": 500
+  },
+  "approximate_index": {
+    "probe 1 of 32": {
+      "same_top10": 0.638,
+      "share_scanned": 0.037
+    },
+    "probe 4 of 32": {
+      "same_top10": 0.914,
+      "share_scanned": 0.141
+    },
+    "probe 8 of 32": {
+      "same_top10": 0.971,
+      "share_scanned": 0.274
+    }
+  },
+  "neighbours_skipgram": {
+    "eigenvalues": [
+      "eigenvectors",
+      "eig",
+      "tridiagonal",
+      "eigvals",
+      "eigh"
+    ],
+    "monday": [
+      "days",
+      "busday",
+      "eastern",
+      "busdaycalendar",
+      "timedeltaindex"
+    ],
+    "scatter": [
+      "hexbin",
+      "hexagonal",
+      "quadmesh",
+      "hist",
+      "vlines"
+    ],
+    "classifier": [
+      "regressor",
+      "calibrated",
+      "bagging",
+      "gaussiannb",
+      "randomforestregressor"
+    ],
+    "nan": [
+      "aapl",
+      "konqueror",
+      "goog",
+      "bee",
+      "ie"
+    ],
+    "fourier": [
+      "fftfreq",
+      "ffts",
+      "ifft",
+      "dft",
+      "sine"
+    ]
+  },
+  "train_seconds": {
+    "ppmi": 2,
+    "glove": 62,
+    "skipgram": 182,
+    "subword": 414,
+    "contrastive": 10
+  }
+}

@@ -1,0 +1,22 @@
+[project]
+name = "wordvectors"
+version = "0.1.0"
+description = "Word and sentence embeddings from scratch in NumPy"
+requires-python = ">=3.10"
+dependencies = ["numpy", "scipy", "matplotlib"]
+
+[project.optional-dependencies]
+# The training text is the documentation inside these packages (plus numpy, scipy and matplotlib).
+corpus = ["scikit-learn", "pandas"]
+dev = ["pytest"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
