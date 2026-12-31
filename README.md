@@ -10,6 +10,8 @@ No deep learning library is used. Every gradient is written out by hand and chec
 
 ## The methods
 
+![From documentation to search by meaning](images/how-it-works.png)
+
 | Method | Idea | Code |
 |---|---|---|
 | PPMI + SVD | Count which words appear together more than chance, then compress | [counts.py](src/wordvectors/counts.py) |
