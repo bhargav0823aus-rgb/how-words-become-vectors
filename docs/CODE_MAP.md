@@ -86,7 +86,7 @@ Finds the best documents for a query.
 | [`reciprocal_rank_fusion()`](../src/wordvectors/search.py#L34) | Combines rankings by position | Lets keyword and vector search work together | `main` in experiment.py |
 | [`class ClusterIndex`](../src/wordvectors/search.py#L43) | Groups the vectors, so that a search looks at only some of them | Trades a little accuracy for speed | `main` in experiment.py |
 | [`.__init__()`](../src/wordvectors/search.py#L46) | Sorts the vectors into groups of neighbours with k-means | The slow part, done once, so that every later search is quick | runs when you create one |
-| [`.search()`](../src/wordvectors/search.py#L58) | Looks only in the groups nearest to the query | Finds 91% of the right results while reading 14% of the documents | any code that has one |
+| [`.search()`](../src/wordvectors/search.py#L58) | Looks only in the groups nearest to the query | Finds 91% of what a full search finds, while reading 14% of the documents | any code that has one |
 
 ## related_words.py
 
