@@ -30,7 +30,7 @@ Finds training text inside installed Python packages.
 | [`class Vocab`](../src/wordvectors/corpus.py#L59) | Gives every common word a number | All methods work with numbers | `main` in experiment.py |
 | [`.__init__()`](../src/wordvectors/corpus.py#L60) | Counts the words and drops rare ones | Rare words cannot be learned well | runs when you create one |
 | [`.__len__()`](../src/wordvectors/corpus.py#L66) | Says how many words there are | Sets the size of the tables | runs for `len(x)` |
-| [`.encode()`](../src/wordvectors/corpus.py#L69) | Turns words into numbers | Unknown words are skipped | any code that has one |
+| [`.encode()`](../src/wordvectors/corpus.py#L69) | Turns words into numbers | Unknown words are skipped | `main` in experiment.py |
 
 ## counts.py
 
@@ -52,7 +52,7 @@ Word vectors from prediction, with hand-written gradients.
 | [`sgns_loss_and_grads()`](../src/wordvectors/neural.py#L12) | The loss and gradients of skip-gram | The heart of Word2Vec, worked out by hand | `train_skipgram` |
 | [`class AdaGrad`](../src/wordvectors/neural.py#L27) | A learning rule that slows down for busy words | Rare words need larger steps than common ones | `train_glove`, `train_skipgram` |
 | [`.__init__()`](../src/wordvectors/neural.py#L30) | Stores the table and its history | The history sets the step sizes | runs when you create one |
-| [`.step()`](../src/wordvectors/neural.py#L33) | Updates only the rows that were used | Far faster than touching the whole table | any code that has one |
+| [`.step()`](../src/wordvectors/neural.py#L33) | Updates only the rows that were used | Far faster than touching the whole table | `train_glove`, `train_skipgram` |
 | [`training_pairs()`](../src/wordvectors/neural.py#L43) | Makes pairs of neighbouring words, skipping some very common ones | This is what skip-gram learns from | `train_skipgram` |
 | [`subword_ids()`](../src/wordvectors/neural.py#L61) | Lists the character pieces of a word | Lets the model handle words it has never seen | `subword_matrix` |
 | [`subword_matrix()`](../src/wordvectors/neural.py#L67) | Says which pieces make up each word | Turns piece vectors into word vectors | `train_skipgram`, `typo_accuracy` in experiment.py |
@@ -80,12 +80,12 @@ Finds the best documents for a query.
 |---|---|---|---|
 | [`class BM25`](../src/wordvectors/search.py#L8) | Ranks documents by the words they share with a query | The keyword baseline, and hard to beat | `main` in experiment.py |
 | [`.__init__()`](../src/wordvectors/search.py#L9) | Works out the weight of every word in every document | All the slow work is done once | runs when you create one |
-| [`.scores()`](../src/wordvectors/search.py#L20) | Scores all documents for some queries | One large multiplication | any code that has one |
+| [`.scores()`](../src/wordvectors/search.py#L20) | Scores all documents for some queries | One large multiplication | `main` in experiment.py |
 | [`top_k()`](../src/wordvectors/search.py#L27) | Finds the best few without sorting everything | Faster when there are many documents | `main` in experiment.py, `typo_accuracy` in experiment.py |
 | [`reciprocal_rank_fusion()`](../src/wordvectors/search.py#L34) | Combines rankings by position | Lets keyword and vector search work together | `main` in experiment.py |
 | [`class ClusterIndex`](../src/wordvectors/search.py#L43) | Groups the vectors, so that a search looks at only some of them | Trades a little accuracy for speed | `main` in experiment.py |
 | [`.__init__()`](../src/wordvectors/search.py#L46) | Sorts the vectors into groups of neighbours with k-means | The slow part, done once, so that every later search is quick | runs when you create one |
-| [`.search()`](../src/wordvectors/search.py#L58) | Looks only in the groups nearest to the query | Finds 91% of what a full search finds, while reading 14% of the documents | any code that has one |
+| [`.search()`](../src/wordvectors/search.py#L58) | Looks only in the groups nearest to the query | Finds 91% of what a full search finds, while reading 14% of the documents | `main` in experiment.py |
 
 ## related_words.py
 
