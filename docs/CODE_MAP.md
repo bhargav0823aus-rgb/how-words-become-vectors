@@ -49,7 +49,7 @@ Word vectors from prediction, with hand-written gradients.
 
 | Name | What it does | Why it is there | Used by |
 |---|---|---|---|
-| [`sigmoid()`](../src/wordvectors/neural.py#L8) | Squashes a score into a chance | Used by skip-gram | `sgns_loss_and_grads` |
+| [`sigmoid()`](../src/wordvectors/neural.py#L8) | Squashes any score into a chance between 0 and 1 | Skip-gram asks "do these two words belong together?" and needs a chance as the answer | `sgns_loss_and_grads` |
 | [`sgns_loss_and_grads()`](../src/wordvectors/neural.py#L12) | The loss and gradients of skip-gram | The heart of Word2Vec, worked out by hand | `train_skipgram` |
 | [`class AdaGrad`](../src/wordvectors/neural.py#L27) | A learning rule that slows down for busy words | Rare words need larger steps than common ones | `train_glove`, `train_skipgram` |
 | [`.__init__()`](../src/wordvectors/neural.py#L30) | Stores the table and its history | The history sets the step sizes | runs when you create one |
@@ -59,7 +59,7 @@ Word vectors from prediction, with hand-written gradients.
 | [`subword_matrix()`](../src/wordvectors/neural.py#L67) | Says which pieces make up each word | Turns piece vectors into word vectors | `train_skipgram`, `typo_accuracy` in experiment.py |
 | [`train_skipgram()`](../src/wordvectors/neural.py#L76) | Trains skip-gram, with or without character pieces | Gives two of the five methods | `main` in experiment.py |
 | [`glove_loss_and_grads()`](../src/wordvectors/neural.py#L110) | The loss and gradients of GloVe | Fits the vectors to the log of the counts | `train_glove` |
-| [`train_glove()`](../src/wordvectors/neural.py#L117) | Trains GloVe | One of the five methods | `main` in experiment.py |
+| [`train_glove()`](../src/wordvectors/neural.py#L117) | Adjusts the vectors until they predict how often words meet | One of the five methods. It learns from the counts, not from the text itself | `main` in experiment.py |
 
 ## sentence.py
 
@@ -79,13 +79,13 @@ Finds the best documents for a query.
 
 | Name | What it does | Why it is there | Used by |
 |---|---|---|---|
-| [`class BM25`](../src/wordvectors/search.py#L8) | Keyword search | The baseline, and hard to beat | `main` in experiment.py |
+| [`class BM25`](../src/wordvectors/search.py#L8) | Ranks documents by the words they share with a query | The keyword baseline, and hard to beat | `main` in experiment.py |
 | [`.__init__()`](../src/wordvectors/search.py#L9) | Works out the weight of every word in every document | All the slow work is done once | runs when you create one |
 | [`.scores()`](../src/wordvectors/search.py#L20) | Scores all documents for some queries | One large multiplication | any code that has one |
 | [`top_k()`](../src/wordvectors/search.py#L27) | Finds the best few without sorting everything | Faster when there are many documents | `main` in experiment.py, `typo_accuracy` in experiment.py |
 | [`reciprocal_rank_fusion()`](../src/wordvectors/search.py#L34) | Combines rankings by position | Lets keyword and vector search work together | `main` in experiment.py |
 | [`class ClusterIndex`](../src/wordvectors/search.py#L43) | Groups the vectors, so that a search looks at only some of them | Trades a little accuracy for speed | `main` in experiment.py |
-| [`.__init__()`](../src/wordvectors/search.py#L46) | Makes the groups with k-means | Done once | runs when you create one |
+| [`.__init__()`](../src/wordvectors/search.py#L46) | Sorts the vectors into groups of neighbours with k-means | The slow part, done once, so that every later search is quick | runs when you create one |
 | [`.search()`](../src/wordvectors/search.py#L58) | Looks only in the groups nearest to the query | Finds 91% of the right results while reading 14% of the documents | any code that has one |
 
 ## related_words.py
@@ -112,7 +112,7 @@ Draws the word map and the search results.
 
 | Name | What it does | Why it is there | Used by |
 |---|---|---|---|
-| [`main()`](../src/wordvectors/plots.py#L20) | Draws both pictures | Produces the pictures in the README | you, from the command line |
+| [`main()`](../src/wordvectors/plots.py#L20) | Draws the word map and the search results | Produces the pictures in the README | you, from the command line |
 
 ## Tests
 
