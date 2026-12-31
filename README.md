@@ -1,4 +1,4 @@
-# How Words Become Vectors
+# Word Embeddings From Scratch
 
 Computers work with numbers, so text has to become numbers first. This project builds that step from scratch in NumPy, from simple counting to vectors trained for search, and measures each method on the same tests.
 

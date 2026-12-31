@@ -1,4 +1,4 @@
-# Code map: How Words Become Vectors
+# Code map: Word Embeddings From Scratch
 
 Every file, class, method and function in this project: what it does, and why it is there.
 

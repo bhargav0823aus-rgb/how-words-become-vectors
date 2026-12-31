@@ -1,5 +1,5 @@
 [project]
-name = "wordvectors"
+name = "word-embeddings-from-scratch"
 version = "0.1.0"
 description = "Word and sentence embeddings from scratch in NumPy"
 requires-python = ">=3.10"
